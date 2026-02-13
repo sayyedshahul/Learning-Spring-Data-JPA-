@@ -1,6 +1,7 @@
 package com.shahulsayyed.hospitalmanagement;
 
 import com.shahulsayyed.hospitalmanagement.entity.Patient;
+import com.shahulsayyed.hospitalmanagement.repository.PatientRepository;
 import com.shahulsayyed.hospitalmanagement.service.PatientService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @Table(
-        name = "patient_tbl",
         uniqueConstraints = {//@UniqueConstraint(name = "unique_constraint_email", columnNames = {"email"}),
                             @UniqueConstraint(name = "unique_constraint_name_birthDate", columnNames = {"name", "birthDate"})},
         indexes = {
@@ -33,4 +32,7 @@ public class Patient {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
+
+    @Enumerated(EnumType.STRING)
+    private BloodGroup  bloodGroup;
 }

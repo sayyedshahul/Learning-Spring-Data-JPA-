@@ -1,4 +1,4 @@
-package com.shahulsayyed.hospitalmanagement;
+package com.shahulsayyed.hospitalmanagement.repository;
 
 import com.shahulsayyed.hospitalmanagement.entity.Patient;
 import org.springframework.data.jpa.repository.JpaRepository;

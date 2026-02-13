@@ -1,6 +1,6 @@
 package com.shahulsayyed.hospitalmanagement.service;
 
-import com.shahulsayyed.hospitalmanagement.PatientRepository;
+import com.shahulsayyed.hospitalmanagement.repository.PatientRepository;
 import com.shahulsayyed.hospitalmanagement.entity.Patient;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
