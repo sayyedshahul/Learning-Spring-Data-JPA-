@@ -2,6 +2,7 @@ package com.shahulsayyed.hospitalmanagement.service;
 
 import com.shahulsayyed.hospitalmanagement.repository.PatientRepository;
 import com.shahulsayyed.hospitalmanagement.entity.Patient;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,4 +22,12 @@ public class PatientService {
         System.out.println(p1 == p2);
         return p1;
     }
+
+    @Transactional
+    public void deletePatient(Long patientId){
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new EntityNotFoundException("Patient not found with id:" + patientId));
+
+        patientRepository.delete(patient);
+    }   
 }
