@@ -29,5 +29,5 @@ public class PatientService {
                 .orElseThrow(() -> new EntityNotFoundException("Patient not found with id:" + patientId));
 
         patientRepository.delete(patient);
-    }   
+    }
 }

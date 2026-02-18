@@ -5,6 +5,7 @@ import com.shahulsayyed.hospitalmanagement.entity.BloodGroup;
 import com.shahulsayyed.hospitalmanagement.entity.Patient;
 import com.shahulsayyed.hospitalmanagement.repository.PatientRepository;
 import com.shahulsayyed.hospitalmanagement.service.PatientService;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,7 +27,7 @@ public class PatientTest {
 
     @Test
     public void testPatientRepository(){
-        List<Patient> patientList = patientRepository.findAll();
+        List<Patient> patientList = patientRepository.findAllPatientsWithAppointments();
         System.out.println(patientList);
     }
 

@@ -43,4 +43,8 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     @Query("SELECT new com.shahulsayyed.hospitalmanagement.dto.BloodGroupResponseDto(p.bloodGroup, count(p)) from Patient p " +
             "group by p.bloodGroup")
     List<BloodGroupResponseDto> countEachBloodGroupType1();
+
+    @Query("SELECT p from Patient p LEFT JOIN FETCH p.appointments")
+    //@Query("SELECT p from Patient p LEFT JOIN FETCH p.appointments a LEFT JOIN FETCH a.doctor")
+    List<Patient> findAllPatientsWithAppointments();
 }
